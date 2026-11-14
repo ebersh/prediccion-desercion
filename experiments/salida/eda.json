@@ -1,0 +1,77 @@
+{
+ "shape": [
+  4424,
+  35
+ ],
+ "nulls": 0,
+ "dups": 0,
+ "target": {
+  "Graduate": 2209,
+  "Dropout": 1421,
+  "Enrolled": 794
+ },
+ "g1_out": 0,
+ "g2_out": 0,
+ "app_gt_enr1": 0,
+ "app_gt_enr2": 0,
+ "zero_enr1": 180,
+ "zero_enr2": 180,
+ "zero_both": 180,
+ "zero_grade2": 870,
+ "age_min": 17,
+ "age_max": 70,
+ "age_gt50": 43,
+ "zero_both_target": {
+  "Dropout": 77,
+  "Graduate": 75,
+  "Enrolled": 28
+ },
+ "rate_Tuition fees up to date": {
+  "0": 0.866,
+  "1": 0.247
+ },
+ "rate_Scholarship holder": {
+  "0": 0.387,
+  "1": 0.122
+ },
+ "rate_Debtor": {
+  "0": 0.283,
+  "1": 0.62
+ },
+ "rate_Gender": {
+  "0": 0.251,
+  "1": 0.451
+ },
+ "rate_Daytime/evening attendance": {
+  "0": 0.429,
+  "1": 0.308
+ },
+ "rate_International": {
+  "0": 0.322,
+  "1": 0.291
+ },
+ "rate_overall": 0.321,
+ "app2": "{Interval(-1, 0, closed='right'): 0.836, Interval(0, 2, closed='right'): 0.647, Interval(2, 4, closed='right'): 0.342, Interval(4, 6, closed='right'): 0.108, Interval(6, 30, closed='right'): 0.082}",
+ "cor": {
+  "Curricular units 2nd sem (grade)": -0.572,
+  "Curricular units 2nd sem (approved)": -0.57,
+  "Curricular units 1st sem (grade)": -0.481,
+  "Curricular units 1st sem (approved)": -0.479,
+  "Tuition fees up to date": -0.429,
+  "Scholarship holder": -0.245,
+  "Curricular units 2nd sem (evaluations)": -0.155,
+  "Curricular units 2nd sem (enrolled)": -0.142,
+  "Curricular units 1st sem (enrolled)": -0.125,
+  "Curricular units 1st sem (evaluations)": -0.09,
+  "GDP": -0.046,
+  "Curricular units 2nd sem (credited)": -0.033,
+  "Curricular units 1st sem (credited)": -0.029,
+  "Unemployment rate": 0.013,
+  "Inflation rate": 0.028,
+  "Curricular units 1st sem (without evaluations)": 0.054,
+  "Curricular units 2nd sem (without evaluations)": 0.08,
+  "Gender": 0.204,
+  "Debtor": 0.229,
+  "Age at enrollment": 0.254
+ }
+}

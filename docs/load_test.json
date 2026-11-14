@@ -1,0 +1,45 @@
+{
+ "explain=false,clientes=1": {
+  "ok": 120,
+  "n": 120,
+  "rps": 16.2,
+  "p50": 54.1,
+  "p95": 82.2
+ },
+ "explain=false,clientes=4": {
+  "ok": 120,
+  "n": 120,
+  "rps": 20.3,
+  "p50": 194.2,
+  "p95": 233.0
+ },
+ "explain=false,clientes=8": {
+  "ok": 120,
+  "n": 120,
+  "rps": 17.8,
+  "p50": 437.9,
+  "p95": 547.0
+ },
+ "explain=true,clientes=1": {
+  "ok": 120,
+  "n": 120,
+  "rps": 3.7,
+  "p50": 270.4,
+  "p95": 305.8
+ },
+ "explain=true,clientes=4": {
+  "ok": 120,
+  "n": 120,
+  "rps": 3.7,
+  "p50": 1075.4,
+  "p95": 1287.0
+ },
+ "explain=true,clientes=8": {
+  "ok": 120,
+  "n": 120,
+  "rps": 3.6,
+  "p50": 2235.2,
+  "p95": 2592.5
+ },
+ "lote_1000_s": 1.59
+}
