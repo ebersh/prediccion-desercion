@@ -13,6 +13,10 @@ LABEL_MAP = {"Dropout": 0, "Enrolled": 1, "Graduate": 2}
 NOMINAL = ["Marital status", "Application mode", "Course", "Previous qualification", "Nacionality",
            "Mother's qualification", "Father's qualification", "Mother's occupation", "Father's occupation"]
 SEED = 42
+# Hiperparametros del Random Forest elegidos por busqueda aleatoria con validacion cruzada (fase 3)
+RF_PARAMS = dict(n_estimators=500, max_features="sqrt", min_samples_leaf=1, max_depth=None, class_weight="balanced")
+# Regla de decision orientada a detectar abandonos: se multiplica P(abandono) por 1,3 antes de elegir la clase
+PESOS_DECISION = [1.3, 1.0, 1.0]
 
 
 def load_data(path: Path = DATA_PATH) -> pd.DataFrame:

@@ -37,7 +37,7 @@ def check_key(x_api_key: str | None = Header(default=None)):
 
 def _result(probs, row, svc, explain, t0):
     p = np.asarray(probs, float)
-    return Prediction(clase=CLASSES[int(p.argmax())], probabilidades={c: round(float(v), 4) for c, v in zip(CLASSES, p)},
+    return Prediction(clase=CLASSES[int(svc.decide(p))], probabilidades={c: round(float(v), 4) for c, v in zip(CLASSES, p)},
                       riesgo_abandono=round(float(p[0]), 4), nivel_atencion=svc.attention_level(p[0]),
                       explicacion=svc.explain(pd.DataFrame([row])) if explain else None,
                       latencia_ms=round((time.perf_counter() - t0) * 1000, 1))
@@ -92,8 +92,8 @@ async def predict_batch(file: UploadFile = File(...)):
     results = []
     for (i, r), p in zip(good.iterrows(), probs):
         row = r.to_dict()
-        monitoring.log_prediction("lote", CLASSES[int(p.argmax())], [float(x) for x in p], svc.hash_row(row), per_row_ms, row, svc.stats)
-        results.append({"fila": int(i), "clase": CLASSES[int(p.argmax())], "riesgo_abandono": round(float(p[0]), 4),
+        monitoring.log_prediction("lote", CLASSES[int(svc.decide(p))], [float(x) for x in p], svc.hash_row(row), per_row_ms, row, svc.stats)
+        results.append({"fila": int(i), "clase": CLASSES[int(svc.decide(p))], "riesgo_abandono": round(float(p[0]), 4),
                         "nivel_atencion": svc.attention_level(p[0]),
                         **{f"p_{c.lower()}": round(float(v), 4) for c, v in zip(CLASSES, p)}})
     return {"filas_recibidas": int(len(df)), "filas_procesadas": int(len(good)),

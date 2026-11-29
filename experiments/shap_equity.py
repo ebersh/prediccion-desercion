@@ -38,7 +38,7 @@ for a,g,t_ in zip(axs,['Curricular units 2nd sem (approved)','Age at enrollment'
     j=groups.index(g); a.scatter(Xte[g].values[idx],gd[:,j],s=8,c='#1F3A5F',alpha=.6); a.axhline(0,c='gray',lw=.8); a.set_xlabel(t_); a.set_ylabel('Valor SHAP (abandono)')
 plt.tight_layout(); plt.savefig(OUTF+'h2_shap_dep.png',dpi=200); plt.close()
 # casos locales
-pr=rf.predict_proba(P); pred=pr.argmax(1)
+pr=rf.predict_proba(P); from src.common import PESOS_DECISION; pred=(pr*np.array(PESOS_DECISION)).argmax(1)
 cands={'A':np.where((yte==0)&(pred==0)&(pr[:,0]>.85))[0],'B':np.where((yte==2)&(pred==2)&(pr[:,2]>.9))[0],'C':np.where((yte==0)&(pred==2))[0]}
 cases={}; rs=np.random.RandomState(3)
 for k,v in cands.items(): cases[k]=int(rs.choice(v)) if k!='C' else int(v[np.argsort(-pr[v,2])[0]])

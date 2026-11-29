@@ -2,7 +2,7 @@
 
 Sistema de apoyo a la decisión que estima, al finalizar el segundo semestre, la probabilidad de que un estudiante
 **abandone**, siga **matriculado** o se **gradúe**, con explicación por variable (SHAP) y monitoreo de deriva.
-Proyecto de la asignatura Aprendizaje de Máquinas (ACIF104), Unab Online.
+Proyecto de la asignatura Aprendizaje de Máquinas (ACIF104), Unab Online. Este repositorio corresponde a la **tercera fase (Sumativa 2)**: validación cruzada repetida, balanceo, búsqueda de hiperparámetros, regla de decisión y calibración.
 
 **Datos:** Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict Students' Dropout and Academic
 Success* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89 (4 424 estudiantes, 34 variables).
@@ -14,7 +14,9 @@ src/                      common.py (carga, partición, preprocesamiento), train
 app/backend/              API FastAPI: schemas, model_service (SHAP), monitoring (SQLite + PSI), main
 app/frontend/             interfaz Streamlit
 tests/test_api.py         pruebas automáticas del backend
-experiments/              scripts de la exploración y comparación de modelos, y prueba de carga
+experiments/              exploración, comparación de modelos, validacion_optimizacion.py (fase 3), SHAP/equidad y prueba de carga
+experiments/salida/       resultados (CSV/JSON/figuras) de cada experimento, incluidos los de la fase 3 (fase3_*)
+docs/                     resultados de la prueba de carga
 artifacts/                modelo y estadísticas generadas por train.py
 ```
 
@@ -35,6 +37,21 @@ pytest -q tests                                       # pruebas (requieren el pa
 Variables de entorno opcionales: `APP_API_KEY` (si se define, la API exige el encabezado `X-API-Key`; defínala también
 antes de iniciar Streamlit) y `API_URL` (por defecto `http://127.0.0.1:8000`).
 
+### Fase 3: validación y optimización (reproducible, semilla 42)
+```bash
+pip install torch imbalanced-learn
+python experiments/validacion_optimizacion.py cv          # 7 modelos, CV estratificada 5x2 + prueba t corregida (Nadeau-Bengio, Holm)
+python experiments/validacion_optimizacion.py balanceo    # sin balanceo / pesos de clase / SMOTE / submuestreo, dentro de cada pliegue
+python experiments/validacion_optimizacion.py busqueda    # búsqueda aleatoria de hiperparámetros (RF, gradient boosting, regresión logística)
+python experiments/validacion_optimizacion.py decision    # peso w0 de la regla de decisión (sobre predicciones fuera de muestra)
+python experiments/validacion_optimizacion.py curva       # curva de aprendizaje
+python experiments/validacion_optimizacion.py temprana    # alerta temprana: información hasta 1.er semestre
+python experiments/validacion_optimizacion.py calibracion # calibración sigmoide/isotónica (ECE, Brier)
+python experiments/validacion_optimizacion.py final       # lectura única del conjunto de prueba (664)
+```
+Entrenamiento y validación se unen (3 760); la prueba no se usa hasta la etapa `final`. La regla de decisión multiplica
+P(abandono) por 1,3 antes del argmax (`PESOS_DECISION` en `src/common.py`) y la aplican el entrenamiento, la API y SHAP/equidad.
+
 Los experimentos (`experiments/`) se ejecutan desde la raíz del repositorio: `python experiments/eda.py`, 
 `python experiments/models.py`, `python experiments/dl_torch.py` (requiere `pip install torch imbalanced-learn`),
 `python experiments/shap_equity.py` y, con la API activa, `python experiments/load_test.py`.
@@ -53,6 +70,6 @@ Los experimentos (`experiments/`) se ejecutan desde la raíz del repositorio: `p
 - Las explicaciones muestran asociaciones, no causas. La herramienta orienta apoyo (tutoría, ayudas) con revisión humana; no debe usarse para sanciones ni para negar oportunidades.
 
 ## Limitaciones
-Datos de una sola institución; la predicción requiere dos semestres; F1 macro ≈ 0,72 en prueba (hay errores en ambos sentidos);
-una única partición estratificada (sin validación cruzada); 180 registros con 0 unidades inscritas en ambos semestres se mantuvieron.
-El modelo desplegado es un Random Forest; las redes MLP se compararon en `experiments/` y no superaron al bosque de forma consistente.
+Datos de una sola institución; la predicción requiere dos semestres; F1 macro ≈ 0,72 en prueba sin regla y 0,70 con la regla (recall de abandono 0,74 → 0,80, con 11 % de falsos positivos);
+los modelos son estadísticamente equivalentes en validación cruzada y el ajuste de hiperparámetros no mejoró la prueba; prueba de usabilidad con usuarios no realizada; 180 registros con 0 unidades inscritas en ambos semestres se mantuvieron.
+El modelo desplegado es un Random Forest ajustado (500 árboles, pesos de clase) más la regla de decisión; las redes MLP se compararon en `experiments/` y no superaron al bosque de forma consistente.

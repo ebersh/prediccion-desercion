@@ -95,3 +95,11 @@ def test_clave_api(monkeypatch):
     assert client.post("/predict", json=payload(0)).status_code == 401
     assert client.post("/predict", json=payload(0), headers={"X-API-Key": "secreta"}).status_code == 200
     assert client.get("/health").status_code == 200
+
+
+def test_regla_de_decision_prioriza_abandono():
+    from app.backend.model_service import ModelService
+    s = ModelService()
+    assert s.decide([0.30, 0.30, 0.40]).item() == 2      # 0,30 x 1,3 = 0,39 < 0,40 -> aun graduado
+    assert s.decide([0.32, 0.30, 0.38]).item() == 0      # 0,32 x 1,3 = 0,416 > 0,38 -> abandono
+    assert s.decide([0.10, 0.30, 0.60]).item() == 2

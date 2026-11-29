@@ -16,6 +16,7 @@ class ModelService:
     def __init__(self):
         b = joblib.load(ARTIFACTS / "bundle.joblib")
         self.ct, self.model, self.columns = b["ct"], b["model"], b["columns"]
+        self.pesos = np.asarray(b.get("pesos", [1.0, 1.0, 1.0]))
         self.stats = json.load(open(ARTIFACTS / "train_stats.json"))
         self.metrics = json.load(open(ARTIFACTS / "metrics.json"))
         names = self.ct.get_feature_names_out()
@@ -28,6 +29,10 @@ class ModelService:
 
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
         return self.model.predict_proba(self._prep(df))
+
+    def decide(self, probs) -> np.ndarray:
+        """Clase elegida: argmax de las probabilidades multiplicadas por los pesos de decisión (prioriza detectar abandonos)."""
+        return (np.asarray(probs) * self.pesos).argmax(axis=-1)
 
     def explain(self, df_row: pd.DataFrame, top=8):
         """Contribución de cada variable (valores SHAP sumados sobre sus columnas one-hot) a P(abandono)."""
