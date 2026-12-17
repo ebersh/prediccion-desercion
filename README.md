@@ -2,7 +2,7 @@
 
 Sistema de apoyo a la decisión que estima, al finalizar el segundo semestre, la probabilidad de que un estudiante
 **abandone**, siga **matriculado** o se **gradúe**, con explicación por variable (SHAP) y monitoreo de deriva.
-Proyecto de la asignatura Aprendizaje de Máquinas (ACIF104), Unab Online. Este repositorio corresponde a la **tercera fase (Sumativa 2)**: validación cruzada repetida, balanceo, búsqueda de hiperparámetros, regla de decisión y calibración.
+Proyecto de la asignatura Aprendizaje de Máquinas (ACIF104), Unab Online. Esta versión corresponde al **reporte técnico y de proceso final (Sumativa 3)** e incluye la validación y optimización de la fase 3: validación cruzada repetida, balanceo, búsqueda de hiperparámetros, regla de decisión y calibración.
 
 **Datos:** Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict Students' Dropout and Academic
 Success* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MC89 (4 424 estudiantes, 34 variables).
@@ -45,7 +45,7 @@ python experiments/validacion_optimizacion.py balanceo    # sin balanceo / pesos
 python experiments/validacion_optimizacion.py busqueda    # búsqueda aleatoria de hiperparámetros (RF, gradient boosting, regresión logística)
 python experiments/validacion_optimizacion.py decision    # peso w0 de la regla de decisión (sobre predicciones fuera de muestra)
 python experiments/validacion_optimizacion.py curva       # curva de aprendizaje
-python experiments/validacion_optimizacion.py temprana    # alerta temprana: información hasta 1.er semestre
+python experiments/validacion_optimizacion.py temprana    # alerta temprana: información hasta el 1.er semestre
 python experiments/validacion_optimizacion.py calibracion # calibración sigmoide/isotónica (ECE, Brier)
 python experiments/validacion_optimizacion.py final       # lectura única del conjunto de prueba (664)
 ```
